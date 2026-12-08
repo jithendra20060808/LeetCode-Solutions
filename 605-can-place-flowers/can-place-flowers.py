@@ -8,12 +8,10 @@ class Solution:
                 if len(flowerbed) == 1 or flowerbed[i+1] == 0:
                     flowerbed[i] = 1
                     n -= 1
-
             elif i == len(flowerbed)-1:
                 if flowerbed[i] == 0 and flowerbed[i-1] == 0:
                     flowerbed[i] = 1
                     n -= 1
-
             else:
                 if flowerbed[i] == 0 and flowerbed[i-1] == 0 and flowerbed[i+1] == 0:
                     flowerbed[i] = 1
