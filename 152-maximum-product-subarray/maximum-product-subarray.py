@@ -1,18 +1,16 @@
-class Solution:
-    def maxProduct(self, nums: List[int]) -> int:
-        maxx = nums[0]
-        minn = nums[0]
-        result = nums[0]
-
-        for i in range(1, len(nums)):
-            x = nums[i]
-
-            if x < 0:
-                maxx, minn = minn, maxx
-
-            maxx = max(x, maxx * x)
-            minn = min(x, minn * x)
-
-            result = max(result, maxx)
-
+class Solution(object):
+    def maxProduct(self, nums):
+        n=len(nums)
+        maxi=nums[0]
+        mini=nums[0]
+        result=nums[0]
+        
+        for i in range(1,n):
+            num=nums[i]
+            
+            temp=max(num,maxi*num,mini*num)
+            mini=min(num,mini*num,maxi*num)
+            maxi=temp
+            if maxi>result:
+                result=maxi
         return result
