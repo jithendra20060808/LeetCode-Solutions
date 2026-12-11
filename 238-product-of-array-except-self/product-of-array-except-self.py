@@ -1,18 +1,27 @@
 class Solution:
     def productExceptSelf(self, nums: List[int]) -> List[int]:
-        answer = [1] * len(nums)
-
-        prefix = 1
+        prefix = []
+        suffix = []
+        result = []
+        x = 1
+        for i in nums:
+            x*=i
+            prefix.append(x)
+        y = 1
+        for i in nums[::-1]:
+            y*=i
+            suffix.insert(0,y)
         for i in range(len(nums)):
-            answer[i] = prefix
-            prefix *= nums[i]
+            if i == 0:
+                result.insert(i,suffix[i+1])
+            elif i == len(nums)-1:
+                result.insert(i,prefix[i-1])
+            else:
+                result.insert(i,suffix[i+1]*prefix[i-1])
+        return result
 
-        suffix = 1
-        for i in range(len(nums) - 1, -1, -1):
-            answer[i] *= suffix
-            suffix *= nums[i]
 
-        return answer
+
         
         
         
