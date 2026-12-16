@@ -8,18 +8,31 @@ class Solution:
         """
         Do not return anything, modify head in-place instead.
         """
+        h = []
+        l = []
         temp = head
-        stack = []
-        while temp:
-            stack.append(temp)
+        while temp is not None:
+            h.append(temp)
             temp = temp.next
-        n = len(stack)
-        curr = head
-        for i in range(n//2):
-            last = stack.pop()
-            nxt = curr.next
-
-            curr.next = last
-            last.next = nxt
-            curr = nxt
+        i = 0
+        j = len(h)-1
+        if len(h)%2==0:
+           while i <=j:
+                l.append(h[i])
+                l.append(h[j])
+                i+=1
+                j-=1
+        else:
+            while i <=j:
+                l.append(h[i])
+                l.append(h[j])
+                i+=1
+                j-=1
+            l.pop()
+        dummy = ListNode()
+        curr = dummy
+        for i in l:
+            curr.next = i
+            curr = curr.next
         curr.next = None
+        return dummy.next
