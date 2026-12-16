@@ -16,7 +16,7 @@ class Solution:
         i =0
         j = len(x)-1
         while i<=j:
-            l.append(sum([x[i]+x[j]]))
+            l.append(sum([x[i],x[j]]))
             i+=1
             j-=1
         return max(l)
