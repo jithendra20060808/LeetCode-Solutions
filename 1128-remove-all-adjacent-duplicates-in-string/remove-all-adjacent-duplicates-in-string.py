@@ -6,6 +6,6 @@ class Solution:
                 stack.append(i)
             elif i in stack and i == stack[-1]:
                 stack.pop()
-            elif i in stack and i != stack[-1]:
+            else:
              stack.append(i)
         return "".join(stack)
